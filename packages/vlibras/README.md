@@ -1,6 +1,6 @@
 # @plonegovbr/vlibras
 
-The settings and the loader of the [VLibras](https://www.gov.br/governodigital/pt-br/vlibras) widget, shared by the Plone add-ons of [plone-vlibras](https://github.com/plonegovbr/plone-vlibras):
+The settings and the loader of the [VLibras](https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras) widget, shared by the Plone add-ons of [plone-vlibras](https://github.com/plonegovbr/plone-vlibras):
 
 - [`@plonegovbr/volto-vlibras`](https://www.npmjs.com/package/@plonegovbr/volto-vlibras), for sites with Volto.
 - [`@plonegovbr/aurora-vlibras`](https://www.npmjs.com/package/@plonegovbr/aurora-vlibras), for sites with Plone Aurora.

@@ -1,6 +1,6 @@
 # @plonegovbr/aurora-vlibras
 
-The [VLibras](https://www.gov.br/governodigital/pt-br/vlibras) widget for Plone sites with [Plone Aurora](https://github.com/plone/aurora).
+The [VLibras](https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras) widget for Plone sites with [Plone Aurora](https://github.com/plone/aurora).
 VLibras translates the content of a page into Brazilian Sign Language (Libras), with a 3D avatar.
 
 The add-on shows the widget on every public page, and hides it on the screens of the CMS UI.

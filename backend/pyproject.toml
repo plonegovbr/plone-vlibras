@@ -42,6 +42,20 @@ test = [
     "pytest-cov",
     "pytest-plone>=1.1.0",
 ]
+# The documentation in docs/ builds from the repository virtual environment:
+# `make install` installs this extra with the test one (see mx.ini).
+docs = [
+    "linkify-it-py",
+    "myst-parser",
+    "plone-sphinx-theme>=1.4.1",
+    "sphinx-autobuild",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "sphinx-notfound-page",
+    "sphinx-sitemap",
+    "sphinxext-opengraph",
+    "vale",
+]
 
 [project.urls]
 Homepage = "https://github.com/plonegovbr/plone-vlibras"

@@ -1,197 +1,126 @@
-# VLibras support for Plone (@plonegovbr/volto-vlibras)
+# VLibras for Plone
 
-An addon integrating the VLibras service into a Plone site running Volto.
+The [VLibras](https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras) widget for Plone sites with Volto or Plone Aurora.
+VLibras translates the text of a page into Brazilian Sign Language (Libras), with a 3D avatar.
 
-[![npm](https://img.shields.io/npm/v/@plonegovbr/volto-vlibras)](https://www.npmjs.com/package/@plonegovbr/volto-vlibras)
-[![](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://plonegovbr.github.io/volto-vlibras/)
-[![Code analysis checks](https://github.com/plonegovbr/volto-vlibras/actions/workflows/code.yml/badge.svg)](https://github.com/plonegovbr/volto-vlibras/actions/workflows/code.yml)
-[![Unit tests](https://github.com/plonegovbr/volto-vlibras/actions/workflows/unit.yml/badge.svg)](https://github.com/plonegovbr/volto-vlibras/actions/workflows/unit.yml)
+[![CI](https://github.com/plonegovbr/plone-vlibras/actions/workflows/main.yml/badge.svg)](https://github.com/plonegovbr/plone-vlibras/actions/workflows/main.yml)
+[![Documentation](https://img.shields.io/badge/docs-plonegovbr.github.io-1351b4)](https://plonegovbr.github.io/plone-vlibras/)
+[![Storybook](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white)](https://plonegovbr.github.io/plone-vlibras/storybook/)
 
-## Screenshots
+<img alt="The VLibras button opens the window of the widget." src="./docs/docs/_static/vlibras-opening.gif" width="400" /> <img alt="The avatar signs the text selected on the page." src="./docs/docs/_static/vlibras-usage.gif" width="400" />
 
-### Opening VLibras Widget
+## Packages
 
-<img alt="VLibras: Abertura" src="./docs/vlibras-opening.gif" width="400" />
+| Package | For | npm |
+|---|---|---|
+| [`@plonegovbr/volto-vlibras`](packages/volto-vlibras) | Sites with Volto | [![npm](https://img.shields.io/npm/v/@plonegovbr/volto-vlibras)](https://www.npmjs.com/package/@plonegovbr/volto-vlibras) |
+| [`@plonegovbr/aurora-vlibras`](packages/aurora-vlibras) | Sites with Plone Aurora | [![npm](https://img.shields.io/npm/v/@plonegovbr/aurora-vlibras)](https://www.npmjs.com/package/@plonegovbr/aurora-vlibras) |
+| [`@plonegovbr/vlibras`](packages/vlibras) | The settings and the loader, shared by both add-ons | [![npm](https://img.shields.io/npm/v/@plonegovbr/vlibras)](https://www.npmjs.com/package/@plonegovbr/vlibras) |
 
-### Using the Widget
-
-<img alt="VLibras: Leitura" src="./docs/vlibras-usage.gif" width="400" />
-
+Both add-ons show the widget on every public page, and hide it on the editing screens.
 
 ## Install
 
-Create a new Volto project (you can skip this step if you already have one):
+### Volto
 
+Add the add-on to your project's add-on, from the folder of your Volto app:
+
+```shell
+pnpm --filter my-project add @plonegovbr/volto-vlibras
 ```
-npm install -g yo @plone/generator-volto
-yo @plone/volto my-volto-project --addon @plonegovbr/volto-vlibras
-cd my-volto-project
-```
 
-Add `@plonegovbr/volto-vlibras` to your package.json:
+List it in the `addons` key of your add-on's `package.json`:
 
-```JSON
-"addons": [
-    "@plonegovbr/volto-vlibras"
-],
-
-"dependencies": {
-    "@plonegovbr/volto-vlibras": "*"
+```json
+{
+  "addons": ["@plonegovbr/volto-vlibras"]
 }
 ```
 
-Download and install the new add-on by running:
+### Plone Aurora
 
-```
-yarn install
-```
+Add the add-on to your project's add-on, from the folder of your Plone Aurora app:
 
-Start volto with:
-
-```
-yarn start
+```shell
+pnpm --filter my-project add @plonegovbr/aurora-vlibras
 ```
 
-### Configuration <a name="config"></a>
+List it in the `addons` key of your add-on's `package.json`:
 
-To inject the component in the project add the appextras configuration in the `config.js` file.
+```json
+{
+  "addons": ["@plonegovbr/aurora-vlibras"]
+}
+```
 
-A suggested way is to use `appExtras` from settings object ([docs](https://6.docs.plone.org/volto/development/appextras.html)):
+## Configure
 
-```jsx
-import Libras from '@plonegovbr/volto-vlibras/components/Libras';
+Both add-ons read `config.settings.vlibras`. Set it in your project's add-on:
 
-const applyConfig = (config) => {
-  config.settings.appExtras = [
-    ...config.settings.appExtras,
-    {
-      match: '',
-      component: Libras,
-    },
-  ];
-  return config;
-
+```ts
+config.settings.vlibras = {
+  ...config.settings.vlibras,
+  avatar: 'hosana', // icaro (default), hosana, guga or random
+  position: 'L', // R (default) or L
+  buttonStyle: {
+    focusVisibleOutline: '3px solid #1351b4',
+  },
+  excludedPaths: ['/search'],
 };
 ```
 
-### Test it
+The [settings reference](https://plonegovbr.github.io/plone-vlibras/reference/settings.html) lists every setting, including a self-hosted VLibras app.
+If your site sends a Content Security Policy, allow `https://vlibras.gov.br` and `https://cdn.jsdelivr.net`.
 
-Go to http://localhost:3000/, login and check the awesome new features.
+Upgrading from `@plonegovbr/volto-vlibras` 0.x? Remove the `appExtras` entry for `Libras` from your project: the add-on now adds it. See [the upgrade guide](https://plonegovbr.github.io/plone-vlibras/how-to-guides/upgrade-from-0x.html).
 
-## Development
+## Try it
 
-The development of this add-on is done in isolation using a new approach using pnpm workspaces and latest `mrs-developer` and other Volto core improvements.
-For this reason, it only works with pnpm and Volto 18 (currently in alpha)
-
-### Requisites
-
-- Volto 18
-- pnpm as package manager
-
-### Make convenience commands
-
-Run `make help` to list the available commands.
-
-```text
-help                                 Show this help
-install                              Installs the dev environment using mrs-developer
-i18n                                 Sync i18n
-format                               Format codebase
-lint                                 Lint Codebase
-test                                 Run unit tests
-test-ci                              Run unit tests in CI
-storybook-start                      Start Storybook server on port 6006
-storybook-build                      Build Storybook
-start-backend-docker                 Starts a Docker-based backend for developing
-start-test-acceptance-frontend-dev   Start acceptance frontend in dev mode
-start-test-acceptance-frontend       Start acceptance frontend in prod mode
-start-test-acceptance-server         Start acceptance server
-test-acceptance                      Start Cypress in interactive mode
-test-acceptance-headless             Run cypress tests in headless mode for CI
-```
-
-### Development Environment Setup
-
-Install package requirements
+The repository has a demo backend with a Plone site for each frontend.
+You need uv, Node.js 24 with Corepack enabled, Make and jq.
 
 ```shell
 make install
+make backend-start
 ```
 
-### Start developing
-
-Run (in separate terminal sessions)
-
-Start backend server
+In another terminal, start one of the apps:
 
 ```shell
-make start-backend-docker
+make volto-start   # http://localhost:3000/sobre-o-vlibras
+make aurora-start  # http://localhost:3100/sobre-o-vlibras
 ```
 
-Start frontend
+To run everything in containers instead, use `make stack-start`, and visit http://plone-vlibras.localhost and http://aurora.plone-vlibras.localhost.
+
+## Development
+
+| Folder | Content |
+|---|---|
+| `backend/` | The demo project, with the `volto` and `aurora` profiles and their example content |
+| `volto/` | The Volto app that develops `@plonegovbr/volto-vlibras` |
+| `aurora/` | The Plone Aurora app that develops `@plonegovbr/aurora-vlibras` |
+| `packages/` | The three npm packages |
+| `docs/` | The documentation |
+
+Run `make help` for every command. The main ones:
 
 ```shell
-pnpm start
+make lint             # the linters of the backend and both apps
+make test             # the unit tests of the backend and both apps
+make storybook-start  # the Storybook of both add-ons
+make docs-live        # the documentation, rebuilt on changes
 ```
 
-### Linting
+The [contributing guide](https://plonegovbr.github.io/plone-vlibras/contributing.html) covers the acceptance tests and the change log.
 
-Run ESlint, Prettier and Stylelint
-
-```shell
-make lint
-```
-
-### Formatting
-
-Run ESlint, Prettier and Stylelint in fix mode
-
-```shell
-make format
-```
-
-### i18n
-
-Extract the i18n messages to locales
-
-```shell
-make i18n
-```
-
-### Unit tests
-
-Run unit tests
-
-```shell
-make test
-```
-
-### Run Cypress tests
-
-Run (in separate terminal sessions)
-
-Start the frontend in dev mode
-
-```shell
-make start-test-acceptance-frontend-dev
-```
-
-Start the backend acceptance server
-
-```shell
-make start-test-acceptance-server
-```
-
-Start the Cypress interactive test runner
-
-```shell
-make test-acceptance
-```
 ## Credits
 
-The development of this add on was sponsored by the Brazilian Plone Community
+The development of this project is sponsored by the Brazilian Plone community, [PloneGov-BR](https://plone.org.br/).
 
-[![PloneGov-Br](docs/plonegovbr.png)](https://plone.org.br/)
+Thanks to [jonhleno](https://github.com/jonhleno) for the first documentation of the add-on.
+
+[![PloneGov-BR](./docs/docs/_static/plonegovbr.png)](https://plone.org.br/)
 
 ## License
 

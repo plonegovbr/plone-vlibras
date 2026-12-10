@@ -128,7 +128,7 @@ console: $(VENV_FOLDER) instance/etc/zope.ini ## Start a console into a Plone in
 	@$(BIN_FOLDER)/zconsole debug instance/etc/zope.conf
 
 .PHONY: create-site
-create-site: $(VENV_FOLDER) instance/etc/zope.ini ## Create the volto site from scratch
+create-site: $(VENV_FOLDER) instance/etc/zope.ini ## Create the volto and aurora sites from scratch
 	@$(BIN_FOLDER)/zconsole run instance/etc/zope.conf ./scripts/create_site.py
 
 # Example Content
