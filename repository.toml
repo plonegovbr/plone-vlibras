@@ -36,3 +36,17 @@ components = ["volto"]
 
 [package.publishing]
 mode = "local"
+
+# Keep this package after the add-ons: repoplone makes the first package of
+# each family its primary package.
+[[package]]
+type = "node"
+name = "@plonegovbr/vlibras"
+path = "packages/vlibras"
+code_path = "src"
+changelog = "packages/vlibras/CHANGELOG.md"
+towncrier.settings = "packages/vlibras/towncrier.toml"
+components = ["volto"]
+
+[package.publishing]
+mode = "local"

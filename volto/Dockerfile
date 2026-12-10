@@ -3,10 +3,11 @@
 ARG VOLTO_VERSION=latest
 FROM plone/frontend-builder:${VOLTO_VERSION} AS builder
 
-# The workspace names the add-on as `../packages/volto-vlibras`, but the
-# builder's pnpm installs nothing in projects outside `/app`. It goes to
-# `/app/packages/volto-vlibras` instead, and the workspace and the lockfile
-# are rewritten to match.
+# The workspace names the packages as `../packages/<name>`, but the
+# builder's pnpm installs nothing in projects outside `/app`. They go to
+# `/app/packages/<name>` instead, and the workspace and the lockfile are
+# rewritten to match.
+COPY --chown=node packages/vlibras /app/packages/vlibras
 COPY --chown=node packages/volto-vlibras /app/packages/volto-vlibras
 COPY --chown=node volto/volto.config.js /app/
 COPY --chown=node volto/package.json /app/package.json.temp
