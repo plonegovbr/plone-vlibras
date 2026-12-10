@@ -41,7 +41,8 @@ towncrier.settings = "packages/volto-vlibras/towncrier.toml"
 components = ["volto"]
 
 [package.publishing]
-mode = "local"
+# Use trusted publishing for this package
+mode = "trusted"
 
 [[package]]
 type = "node-aurora"
@@ -53,7 +54,8 @@ towncrier.settings = "packages/aurora-vlibras/towncrier.toml"
 components = ["aurora"]
 
 [package.publishing]
-mode = "local"
+# Use trusted publishing for this package
+mode = "trusted"
 
 # Keep this package after the add-ons: repoplone makes the first package of
 # each family its primary package.
@@ -67,4 +69,5 @@ towncrier.settings = "packages/vlibras/towncrier.toml"
 components = ["volto", "aurora"]
 
 [package.publishing]
-mode = "local"
+# Use trusted publishing for this package
+mode = "trusted"

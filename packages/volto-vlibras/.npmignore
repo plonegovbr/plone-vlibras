@@ -4,3 +4,7 @@ vitest.config.mjs
 news
 **/*.test.ts
 **/*.test.tsx
+**/*.stories.tsx
+.eslintrc.js
+.release-it.json
+towncrier.toml
