@@ -1,8 +1,8 @@
 {
   "name": "@plonegovbr/volto-vlibras",
   "version": "0.4.1",
-  "description": "An addon integrating the VLibras service into a Plone site running Volto.",
-  "main": "src/index.js",
+  "description": "The VLibras widget, which translates the content of a page into Brazilian Sign Language (Libras), for Plone sites with Volto.",
+  "main": "src/index.ts",
   "license": "MIT",
   "keywords": [
     "volto-addon",
@@ -31,6 +31,9 @@
     "release": "release-it",
     "release-major-alpha": "release-it major --preRelease=alpha",
     "release-alpha": "release-it --preRelease=alpha"
+  },
+  "dependencies": {
+    "@plonegovbr/vlibras": "workspace:*"
   },
   "peerDependencies": {
     "react": "^18.2.0",

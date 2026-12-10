@@ -9,6 +9,8 @@ FROM plone/frontend-builder:${VOLTO_VERSION} AS builder
 # rewritten to match.
 COPY --chown=node packages/vlibras /app/packages/vlibras
 COPY --chown=node packages/volto-vlibras /app/packages/volto-vlibras
+# The demo project of the app, which installs @plonegovbr/volto-vlibras
+COPY --chown=node volto/packages/demo /app/packages/demo
 COPY --chown=node volto/volto.config.js /app/
 COPY --chown=node volto/package.json /app/package.json.temp
 COPY --chown=node volto/mrs.developer.json /app/

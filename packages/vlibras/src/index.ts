@@ -22,6 +22,7 @@ export {
   cssVariables,
 } from './buttonStyle';
 export { isExcludedPath, matchesPath } from './paths';
+export { PREVIEW_TEXT, previewHtml } from './preview';
 export {
   SCRIPT_ID,
   WIDGET_ELEMENT_IDS,

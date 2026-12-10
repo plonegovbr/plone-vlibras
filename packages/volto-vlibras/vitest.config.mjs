@@ -7,6 +7,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const addonAlias = {
   '@plone/volto': path.resolve(__dirname, '../../volto/core/packages/volto/src'),
+  // The shared package, from its source: the tests need no build.
+  '@plonegovbr/vlibras': path.resolve(__dirname, '../vlibras/src/index.ts'),
 };
 
 // This package lives in `packages/`, outside the Volto app in `volto/`, so Vite
