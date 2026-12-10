@@ -43,7 +43,7 @@ REPOSITORY_FOLDER=$(realpath $(BACKEND_FOLDER)/..)
 PACKAGE_NAME := demo
 
 # One Plone site per frontend, each with its own example content
-PLONE_SITES := volto
+PLONE_SITES := volto aurora
 EXAMPLE_CONTENT_FOLDER := src/$(PACKAGE_NAME)/setuphandlers
 
 # The virtual environment is at the root of the repository
@@ -179,10 +179,13 @@ build-image:  ## Build Docker Images
 
 # Acceptance tests
 # The Playwright fixture resets the site through RobotRemote before and after
-# each test.
+# each test. The layer is the Volto app's site; the Aurora app passes
+# ACCEPTANCE_LAYER=demo.testing.AURORA_ACCEPTANCE_TESTING.
+ACCEPTANCE_LAYER ?= $(PACKAGE_NAME).testing.ACCEPTANCE_TESTING
+
 .PHONY: acceptance-backend-start
 acceptance-backend-start: ## Start backend acceptance server
-	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=55001 $(BIN_FOLDER)/robot-server $(PACKAGE_NAME).testing.ACCEPTANCE_TESTING
+	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=55001 $(BIN_FOLDER)/robot-server $(ACCEPTANCE_LAYER)
 
 .PHONY: acceptance-image-build
 acceptance-image-build:  ## Build Docker Images

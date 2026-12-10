@@ -7,8 +7,9 @@ This repository publishes no Python package: the VLibras widget lives entirely i
 
 - `demo:default` registers the browser layer of the demo.
 - `demo:volto` imports the example content of the Volto site.
+- `demo:aurora` configures the site for Plone Aurora (`plone.volto:aurora`) and imports the example content of the Aurora site.
 
-Each frontend has its own site: `/volto` for the Volto app in `../volto`.
+Each frontend has its own site: `/volto` for the Volto app in `../volto`, and `/aurora` for the Plone Aurora app in `../aurora`.
 
 ## Development
 

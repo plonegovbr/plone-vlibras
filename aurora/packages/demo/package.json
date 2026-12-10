@@ -1,0 +1,24 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The demo project of the Aurora app: the configuration of the Plone site aurora, and the add-ons it installs.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.ts",
+  "addons": [
+    "@plonegovbr/aurora-vlibras"
+  ],
+  "scripts": {
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@plonegovbr/aurora-vlibras": "workspace:*"
+  },
+  "devDependencies": {
+    "@plone/registry": "catalog:",
+    "@plone/types": "catalog:",
+    "typescript": "^5.9.2",
+    "vitest": "^4.1.0"
+  }
+}

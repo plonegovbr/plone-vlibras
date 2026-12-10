@@ -56,6 +56,20 @@ sites = (
             "portal_timezone": "UTC",
         },
     ),
+    (
+        "aurora",
+        {
+            "title": "VLibras para Plone",
+            "distribution_name": "volto",
+            "extension_ids": (
+                "profile-demo:default",
+                "profile-demo:aurora",
+            ),
+            "setup_content": False,
+            "default_language": "pt-br",
+            "portal_timezone": "UTC",
+        },
+    ),
 )
 
 if DELETE_EXISTING:

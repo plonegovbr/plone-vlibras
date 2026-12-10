@@ -21,4 +21,13 @@
       post_handler=".setuphandlers.initial.create_volto_content"
       />
 
+  <genericsetup:registerProfile
+      name="aurora"
+      title="VLibras Demo: Plone Aurora example content"
+      description="Configure the site for Plone Aurora and add the example content of the Aurora site."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/aurora"
+      post_handler=".setuphandlers.initial.create_aurora_content"
+      />
+
 </configure>

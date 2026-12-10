@@ -71,6 +71,23 @@ class AcceptanceLayer(PloneSandboxLayer):
 
 ACCEPTANCE_FIXTURE = AcceptanceLayer()
 
+
+class AuroraAcceptanceLayer(AcceptanceLayer):
+    """Site used by the acceptance tests of the Plone Aurora app.
+
+    It is the site of the Aurora app, with its example content.
+    """
+
+    def setUpPloneSite(self, portal):
+        """Apply the aurora profile of the demo: its example content.
+
+        :param portal: The Plone site.
+        """
+        applyProfile(portal, "demo:aurora")
+
+
+AURORA_ACCEPTANCE_FIXTURE = AuroraAcceptanceLayer()
+
 # Not listed in the pytest fixtures (tests/conftest.py): only the robot server
 # loads it, and its content must not reach the other tests.
 ACCEPTANCE_TESTING = FunctionalTesting(
@@ -80,4 +97,13 @@ ACCEPTANCE_TESTING = FunctionalTesting(
         WSGI_SERVER_FIXTURE,
     ),
     name="DemoLayer:AcceptanceTesting",
+)
+
+AURORA_ACCEPTANCE_TESTING = FunctionalTesting(
+    bases=(
+        AURORA_ACCEPTANCE_FIXTURE,
+        REMOTE_LIBRARY_BUNDLE_FIXTURE,
+        WSGI_SERVER_FIXTURE,
+    ),
+    name="DemoLayer:AuroraAcceptanceTesting",
 )

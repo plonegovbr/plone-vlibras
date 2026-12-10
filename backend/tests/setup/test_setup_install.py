@@ -1,3 +1,4 @@
+from . import AURORA_PROFILE
 from . import DEFAULT_PROFILE
 from . import VOLTO_PROFILE
 from demo import PACKAGE_NAME
@@ -24,7 +25,7 @@ class TestSetupInstall:
         """The default profile is at its latest version."""
         assert profile_last_version(DEFAULT_PROFILE) == "1000"
 
-    @pytest.mark.parametrize("profile_id", [VOLTO_PROFILE])
+    @pytest.mark.parametrize("profile_id", [VOLTO_PROFILE, AURORA_PROFILE])
     def test_frontend_profile_not_installed(self, setup_tool, profile_id: str):
-        """The default profile applies no frontend profile."""
+        """The default profile applies neither frontend profile."""
         assert setup_tool.getLastVersionForProfile(profile_id) == "unknown"

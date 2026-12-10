@@ -25,6 +25,12 @@ type = "node-volto"
 path = "volto"
 changelog_package = "@plonegovbr/volto-vlibras"
 
+[[component]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+changelog_package = "@plonegovbr/aurora-vlibras"
+
 [[package]]
 type = "node-volto"
 name = "@plonegovbr/volto-vlibras"
@@ -33,6 +39,18 @@ code_path = "src"
 changelog = "packages/volto-vlibras/CHANGELOG.md"
 towncrier.settings = "packages/volto-vlibras/towncrier.toml"
 components = ["volto"]
+
+[package.publishing]
+mode = "local"
+
+[[package]]
+type = "node-aurora"
+name = "@plonegovbr/aurora-vlibras"
+path = "packages/aurora-vlibras"
+code_path = "."
+changelog = "packages/aurora-vlibras/CHANGELOG.md"
+towncrier.settings = "packages/aurora-vlibras/towncrier.toml"
+components = ["aurora"]
 
 [package.publishing]
 mode = "local"
@@ -46,7 +64,7 @@ path = "packages/vlibras"
 code_path = "src"
 changelog = "packages/vlibras/CHANGELOG.md"
 towncrier.settings = "packages/vlibras/towncrier.toml"
-components = ["volto"]
+components = ["volto", "aurora"]
 
 [package.publishing]
 mode = "local"

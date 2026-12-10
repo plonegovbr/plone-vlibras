@@ -130,16 +130,20 @@ backend-docker-start:	## Starts a Docker-based backend for development
 	docker run -it --rm --name=backend -p 8080:8080 -e SITE=volto $(DOCKER_IMAGE)
 
 ## Storybook
+STORYBOOK_BUILD_DIR ?= $(CURRENT_DIR)/.storybook-build
+# Options of `storybook dev`, such as `--ci --no-open`
+STORYBOOK_ARGS ?=
+
 .PHONY: storybook-start
 storybook-start: ## Start Storybook server on port 6006
 	@echo "$(GREEN)==> Start Storybook$(RESET)"
-	pnpm run storybook
+	pnpm run storybook $(STORYBOOK_ARGS)
 
 .PHONY: storybook-build
 storybook-build: ## Build Storybook
 	@echo "$(GREEN)==> Build Storybook$(RESET)"
-	mkdir -p $(CURRENT_DIR)/.storybook-build
-	pnpm run storybook-build -o $(CURRENT_DIR)/.storybook-build
+	mkdir -p $(STORYBOOK_BUILD_DIR)
+	pnpm run storybook-build -o $(STORYBOOK_BUILD_DIR)
 
 ## Acceptance
 # The frontend runs in seamless mode, as in production: its server proxies

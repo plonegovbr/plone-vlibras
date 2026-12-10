@@ -2,3 +2,4 @@
 
 DEFAULT_PROFILE = "demo:default"
 VOLTO_PROFILE = "demo:volto"
+AURORA_PROFILE = "demo:aurora"

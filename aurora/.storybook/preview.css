@@ -1,0 +1,14 @@
+/*
+ * In the app, Plone Aurora loads Tailwind and the token contract. Here the
+ * Storybook does, in Aurora's cascade layer order.
+ */
+@layer theme, base, components, plone-components, plone-content, plone-layout, utilities, custom;
+
+@import '@plone/theming/styles/tailwind.css';
+
+/* The stories show a page: give them its width. */
+@layer custom {
+  :where(#storybook-root) {
+    width: min(60rem, 100vw - 2rem);
+  }
+}

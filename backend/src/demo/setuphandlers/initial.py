@@ -7,6 +7,7 @@ from zope.globalrequest import getRequest
 from zope.globalrequest import setRequest
 
 
+AURORA_CONTENT_FOLDER = Path(__file__).parent / "aurora"
 VOLTO_CONTENT_FOLDER = Path(__file__).parent / "volto"
 
 
@@ -35,3 +36,8 @@ def import_content(folder: Path) -> None:
 def create_volto_content(portal_setup: SetupTool):
     """Import the example content of the Volto site, in the volto folder."""
     import_content(VOLTO_CONTENT_FOLDER)
+
+
+def create_aurora_content(portal_setup: SetupTool):
+    """Import the example content of the Aurora site, in the aurora folder."""
+    import_content(AURORA_CONTENT_FOLDER)

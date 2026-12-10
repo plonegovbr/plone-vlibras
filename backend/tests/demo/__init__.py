@@ -1,6 +1,7 @@
 """Tests for the frontend profiles of the demo and their example content."""
 
 VOLTO_PROFILE = "demo:volto"
+AURORA_PROFILE = "demo:aurora"
 
 #: The page of the example content, in both sites.
 PAGE_ID = "sobre-o-vlibras"
