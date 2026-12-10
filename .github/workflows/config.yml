@@ -1,0 +1,156 @@
+name: "Compute Config variables"
+
+# The components (backend, volto, aurora), their versions, image names and watched
+# paths come from repository.toml, through `repoplone settings github-outputs`.
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        required: false
+        type: string
+        default: "24.x"
+      python-version:
+        required: false
+        type: string
+        default: "3.14"
+    outputs:
+      backend:
+        description: "Flag reporting if we should run the backend jobs"
+        value: ${{ jobs.config.outputs.backend }}
+      volto:
+        description: "Flag reporting if we should run the Volto jobs"
+        value: ${{ jobs.config.outputs.volto }}
+      aurora:
+        description: "Flag reporting if we should run the Aurora jobs"
+        value: ${{ jobs.config.outputs.aurora }}
+      devops:
+        description: "Flag reporting if we should run the devops jobs"
+        value: ${{ jobs.config.outputs.devops }}
+      docs:
+        description: "Flag reporting if we should run the docs jobs"
+        value: ${{ jobs.config.outputs.docs }}
+      deploy-docs:
+        description: "Flag reporting if we should deploy the docs and Storybook"
+        value: ${{ jobs.config.outputs.deploy-docs }}
+      base-tag:
+        description: "Base tag to be used when creating container images"
+        value: ${{ jobs.config.outputs.base-tag }}
+      image-name-prefix:
+        description: "Image name prefix for container images"
+        value: ${{ jobs.config.outputs.image-name-prefix }}
+      node-version:
+        description: "Node version to be used"
+        value: ${{ inputs.node-version }}
+      python-version:
+        description: "Python version to be used"
+        value: ${{ inputs.python-version }}
+      plone-version:
+        description: "Plone version of the backend component"
+        value: ${{ jobs.config.outputs.plone-version }}
+      volto-version:
+        description: "Volto version of the volto component"
+        value: ${{ jobs.config.outputs.volto-version }}
+      aurora-version:
+        description: "Plone Aurora version of the aurora component"
+        value: ${{ jobs.config.outputs.aurora-version }}
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ steps.filter.outputs.backend == 'true' || steps.filter.outputs.ci == 'true' }}
+      volto: ${{ steps.filter.outputs.volto == 'true' || steps.filter.outputs.ci == 'true' }}
+      aurora: ${{ steps.filter.outputs.aurora == 'true' || steps.filter.outputs.ci == 'true' }}
+      devops: ${{ steps.filter.outputs.devops }}
+      docs: ${{ steps.filter.outputs.docs }}
+      deploy-docs: ${{ steps.filter.outputs.deploy-docs }}
+      base-tag: ${{ steps.vars.outputs.base-tag }}
+      image-name-prefix: ${{ steps.repoplone.outputs.image-name-prefix }}
+      plone-version: ${{ steps.repoplone.outputs.backend-version }}
+      volto-version: ${{ steps.repoplone.outputs.volto-volto-version }}
+      aurora-version: ${{ steps.repoplone.outputs.aurora-version }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup uv
+        uses: plone/meta/.github/actions/setup_uv@2.x
+        with:
+          python-version: ${{ inputs.python-version }}
+          working-directory: '.'
+
+      - name: Read the repository settings
+        id: repoplone
+        shell: bash
+        run: |
+          uvx --prerelease=allow repoplone settings github-outputs >> "$GITHUB_OUTPUT"
+
+      - name: Compute several vars needed for the CI
+        id: vars
+        shell: bash
+        run: |
+          echo "base-tag=sha-$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      # One filter per component, from repoplone (its folder and the folders
+      # of its packages), plus the folders no component owns.
+      - uses: dorny/paths-filter@v4.0.3
+        id: filter
+        with:
+          filters: |
+            ${{ steps.repoplone.outputs.paths-filter }}
+            ci:
+              - '.github/workflows/*'
+              - 'repository.toml'
+            devops:
+              - 'devops/**'
+            # A strict superset of `deploy-docs`, and deliberately so: the
+            # deploy job downloads the artifact this build produces, from the
+            # same run. Any path that triggers the deploy but not the build
+            # leaves it with nothing to download and it fails there rather
+            # than being skipped. The packages and the backend are here for a
+            # second reason: the documentation documents the packages and
+            # builds in the environment of the demo project, so a change to
+            # them can break the docs build on its own.
+            docs:
+              - 'docs/**'
+              - '.github/workflows/docs.yml'
+              - '.github/workflows/docs-*'
+              - 'packages/**'
+              - 'backend/**'
+              - '.github/workflows/backend*'
+              - 'volto/**'
+              - 'aurora/**'
+              - '.github/workflows/frontend*'
+              - '.github/workflows/storybook.yml'
+            # Wider than `docs` on purpose: the published site is documentation
+            # *and* Storybook, deployed as one artifact. A frontend-only change
+            # still has to rebuild both, or the two halves drift apart.
+            deploy-docs:
+              - 'docs/**'
+              - '.github/workflows/docs.yml'
+              - '.github/workflows/docs-*'
+              - 'volto/**'
+              - 'packages/volto-vlibras/**'
+              - 'packages/vlibras/**'
+              - 'aurora/**'
+              - 'packages/aurora-vlibras/**'
+              - '.github/workflows/frontend.yml'
+              - '.github/workflows/storybook.yml'
+
+      - name: Test vars
+        run: |
+          echo "base-tag: ${{ steps.vars.outputs.base-tag }}"
+          echo 'image-name-prefix: ${{ steps.repoplone.outputs.image-name-prefix }}'
+          echo 'plone-version: ${{ steps.repoplone.outputs.backend-version }}'
+          echo 'volto-version: ${{ steps.repoplone.outputs.volto-volto-version }}'
+          echo 'aurora-version: ${{ steps.repoplone.outputs.aurora-version }}'
+          echo 'event-name: ${{ github.event_name }}'
+          echo 'Paths - backend: ${{ steps.filter.outputs.backend }}'
+          echo 'Paths - volto: ${{ steps.filter.outputs.volto }}'
+          echo 'Paths - aurora: ${{ steps.filter.outputs.aurora }}'
+          echo 'Paths - ci: ${{ steps.filter.outputs.ci }}'
+          echo 'Paths - devops: ${{ steps.filter.outputs.devops }}'
+          echo 'Paths - docs: ${{ steps.filter.outputs.docs }}'
+          echo 'Paths - deploy-docs: ${{ steps.filter.outputs.deploy-docs }}'

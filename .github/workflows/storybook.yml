@@ -1,59 +1,87 @@
 name: Storybook
+# The repository's Storybook: the Aurora app's, with the Volto app's composed
+# in `volto/`. Builds both, tests every story of both, and, with
+# `artifacts-store`, uploads the build for the published site, which
+# docs-publish.yml places under /storybook/.
 on:
-  push:
-    paths:
-      - "*.js"
-      - "*.json"
-      - "*.yaml"
-      - "packages/**"
-      - ".github/workflows/storybook.yml"
-
-env:
-  NODE_VERSION: 20.x
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        required: true
+      artifacts-store:
+        default: false
+        type: boolean
+      artifacts-name-prefix:
+        type: string
+        required: false
+        default: 'storybook-artifacts'
+    outputs:
+      artifacts-name:
+        description: "Name of the uploaded Storybook artifact (only meaningful when artifacts-store: true)"
+        value: ${{ jobs.storybook.outputs.artifacts-name }}
 
 jobs:
-  build-and-deploy:
+  storybook:
+    name: Storybook
     runs-on: ubuntu-latest
+    outputs:
+      artifacts-name: ${{ steps.artifact-name.outputs.name }}
+
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Use Node.js
-        uses: actions/setup-node@v4
+      - name: Main checkout
+        uses: actions/checkout@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          persist-credentials: false
 
-      - uses: pnpm/action-setup@v3
-        name: Install pnpm
+      # The repository's Makefile reads its settings with repoplone.
+      - name: Setup uv
+        uses: plone/meta/.github/actions/setup_uv@2.x
+
+      # Each app is a pnpm workspace of its own, with its own pnpm version.
+      - name: Setup the Volto app
+        uses: plone/meta/.github/actions/setup_frontend@2.x
         with:
-          version: 8
-          # We don't want to install until later,
-          # when the cache and Cypress are in place
-          run_install: false
+          node-version: ${{ inputs.node-version }}
+          working-directory: volto
 
-      - name: Get pnpm store directory
+      - name: Setup the Aurora app
+        uses: plone/meta/.github/actions/setup_frontend@2.x
+        with:
+          node-version: ${{ inputs.node-version }}
+          working-directory: aurora
+
+      - name: Build the Storybooks
+        run: make storybook-build
+
+      - name: Install the browser of the story tests
+        working-directory: aurora
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Test the stories
+        run: make storybook-test
+
+      - name: Compute artifact name
+        id: artifact-name
         shell: bash
+        # Artifact names may not contain "/", which branch names often do, so
+        # it is replaced. The values reach the script through the environment
+        # rather than an expression, so their text is never parsed as shell.
+        env:
+          PREFIX: ${{ inputs.artifacts-name-prefix }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+          echo "name=${PREFIX}-${REF_NAME//\//-}" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v4
-        name: Setup pnpm cache
+      - name: Archive storybook artifacts
+        if: ${{ inputs.artifacts-store }}
+        uses: actions/upload-artifact@v7
         with:
-          path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
-      - name: Install dependencies
-        run: make install
-
-      - name: Generate Storybook
-        run: |
-          make storybook-build
-
-      - name: Deploy to GitHub pages
-        uses: JamesIves/github-pages-deploy-action@v4
-        if: ${{ github.ref == 'refs/heads/main' }}
-        with:
-          branch: gh-pages
-          folder: .storybook-build
+          name: ${{ steps.artifact-name.outputs.name }}
+          path: .storybook-build
+          # `.storybook-build` is a dotfile directory. Without this, the
+          # action's default `include-hidden-files: false` drops every file and
+          # uploads an empty artifact — which fails at deploy time rather than
+          # here, unless `if-no-files-found` catches it first.
+          include-hidden-files: true
+          if-no-files-found: error
