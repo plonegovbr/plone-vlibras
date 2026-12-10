@@ -1,4 +1,5 @@
 import type { ConfigType } from '@plone/registry';
+import installSettings from './config/settings';
 import Libras from './components/Libras';
 
 export type { VLibrasSettings } from './types';
@@ -13,7 +14,7 @@ export type { VLibrasSettings } from './types';
  * @returns The configuration.
  */
 export default function applyConfig(config: ConfigType): ConfigType {
-  config.settings.vlibras = { ...config.settings.vlibras };
+  installSettings(config);
   config.settings.appExtras = [
     ...(config.settings.appExtras ?? []),
     {

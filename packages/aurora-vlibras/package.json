@@ -28,6 +28,7 @@
     "index.ts",
     "types.ts",
     "components",
+    "config",
     "!**/*.test.ts",
     "!**/*.test.tsx",
     "!**/*.stories.tsx",
