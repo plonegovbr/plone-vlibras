@@ -1,0 +1,33 @@
+{
+  "__version__": "1.0.0",
+  "_blob_files_": [],
+  "_data_files_": [
+    "plone_site_root/data.json",
+    "6f1c0a3b9d2e4c7f8a5b1e0d2c3f4a5b/data.json"
+  ],
+  "default_page": {},
+  "local_permissions": {
+    "6f1c0a3b9d2e4c7f8a5b1e0d2c3f4a5b": {},
+    "plone_site_root": {}
+  },
+  "local_roles": {
+    "6f1c0a3b9d2e4c7f8a5b1e0d2c3f4a5b": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "plone_site_root": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    }
+  },
+  "ordering": {
+    "6f1c0a3b9d2e4c7f8a5b1e0d2c3f4a5b": 0
+  },
+  "relations": []
+}

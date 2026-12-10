@@ -13,31 +13,40 @@
     "react"
   ],
   "author": "PloneGov-BR",
-  "homepage": "https://github.com/plonegovbr/volto-vlibras#readme",
+  "homepage": "https://github.com/plonegovbr/plone-vlibras#readme",
   "repository": {
     "type": "git",
-    "url": "git@github.com:plonegovbr/volto-vlibras.git"
+    "url": "git+https://github.com/plonegovbr/plone-vlibras.git",
+    "directory": "packages/volto-vlibras"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.dev.json",
     "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
     "dry-release": "release-it --dry-run",
     "release": "release-it",
     "release-major-alpha": "release-it major --preRelease=alpha",
     "release-alpha": "release-it --preRelease=alpha"
   },
-  "dependencies": {
-    "@plone/components": "1.7.0"
-  },
   "peerDependencies": {
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-intl": "3.8.0"
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
-    "@plone/scripts": "^3.6.1",
-    "release-it": "^17.1.1"
+    "@plone/registry": "workspace:*",
+    "@plone/scripts": "workspace:*",
+    "@plone/types": "workspace:*",
+    "@plone/volto": "workspace:*",
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "catalog:",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "release-it": "^19.0.5",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.2"
   }
 }

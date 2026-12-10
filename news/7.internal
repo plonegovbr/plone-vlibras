@@ -1,0 +1,1 @@
+Reorganize the repository in the repoplone 2 layout: the Volto app in `volto/`, a demo backend in `backend/` with a `volto` site and example content, and the published packages in `packages/`. The repository is now `plonegovbr/plone-vlibras`. @ericof

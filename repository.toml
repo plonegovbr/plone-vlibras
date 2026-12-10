@@ -1,0 +1,38 @@
+spec_version = "2"
+
+[repository]
+name = "plone-vlibras"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+version_format = "semver"
+container_images_prefix = "ghcr.io/plonegovbr/plone-vlibras"
+compose = ["docker-compose.yml"]
+
+[repository.towncrier]
+section = "Project"
+settings = "towncrier.toml"
+
+# The demo project that serves the sites of the frontends. This repository
+# publishes no Python package.
+[[component]]
+name = "backend"
+type = "python-plone"
+path = "backend"
+
+[[component]]
+name = "volto"
+type = "node-volto"
+path = "volto"
+changelog_package = "@plonegovbr/volto-vlibras"
+
+[[package]]
+type = "node-volto"
+name = "@plonegovbr/volto-vlibras"
+path = "packages/volto-vlibras"
+code_path = "src"
+changelog = "packages/volto-vlibras/CHANGELOG.md"
+towncrier.settings = "packages/volto-vlibras/towncrier.toml"
+components = ["volto"]
+
+[package.publishing]
+mode = "local"
