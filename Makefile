@@ -252,7 +252,7 @@ build-images:  ## Build container images
 stack-create-site:  ## Local Stack: Create a new site
 	@echo "Create a new site in the local Docker stack"
 	@echo "(Stack must not be running already.)"
-	@$(COMPOSE) run backend ./docker-entrypoint.sh create-site
+	@$(COMPOSE) run --rm backend ./docker-entrypoint.sh create-site
 
 .PHONY: stack-build
 stack-build:  ## Local Stack: Build the images from this checkout
