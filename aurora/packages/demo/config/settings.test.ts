@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ConfigType } from '@plone/registry';
-import install from './index';
-import { VLIBRAS_SETTINGS } from './config/settings';
+import install, { VLIBRAS_SETTINGS } from './settings';
 
 const makeConfig = (settings: Record<string, unknown>) =>
   ({ settings }) as unknown as ConfigType;
