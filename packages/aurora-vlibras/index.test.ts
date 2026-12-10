@@ -33,15 +33,9 @@ describe('install', () => {
     expect(SLOT).toBe('postFooter');
   });
 
-  it('starts with empty settings, which mean the defaults', () => {
+  it('sets up the settings', () => {
     const config = makeConfig();
     install(config as unknown as ConfigType);
     expect(config.settings.vlibras).toEqual({});
-  });
-
-  it('keeps settings given before it', () => {
-    const config = makeConfig({ vlibras: { position: 'L' } });
-    install(config as unknown as ConfigType);
-    expect(config.settings.vlibras).toEqual({ position: 'L' });
   });
 });

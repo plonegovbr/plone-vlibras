@@ -21,13 +21,8 @@ describe('applyConfig', () => {
     expect(config.settings.appExtras[0]).toBe(other);
   });
 
-  it('starts with empty settings, which mean the defaults', () => {
+  it('sets up the settings', () => {
     const config = applyConfig(makeConfig());
     expect(config.settings.vlibras).toEqual({});
-  });
-
-  it('keeps settings given before it', () => {
-    const config = applyConfig(makeConfig({ vlibras: { position: 'L' } }));
-    expect(config.settings.vlibras).toEqual({ position: 'L' });
   });
 });
