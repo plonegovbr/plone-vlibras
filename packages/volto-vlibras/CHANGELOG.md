@@ -8,6 +8,34 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0 (2026-12-11)
+
+
+### Breaking
+
+- The add-on now shows the widget on every page by itself: remove the `appExtras` entry for `Libras` that the README of the 0.x releases asked you to add to your project. The `ciProfile` export is gone, and the component no longer renders the `vw` markup, which VLibras 7 ignores. @ericof [#7](https://github.com/plonegovbr/plone-vlibras/issues/7)
+
+
+### Feature
+
+- Configure the widget in `config.settings.vlibras`: the avatar, the position of the button, a self-hosted VLibras app, the avatar personalization of partner institutions, the CSS custom properties of the button, and the paths where the widget does not show. @ericof 
+
+
+### Bugfix
+
+- Hide the VLibras button and window on the editing and administration screens. They used to stay visible, because the component hid only its own empty markup, not the elements the VLibras script adds to the page. The script now loads on the first page where the widget shows. @ericof 
+
+
+### Internal
+
+- Develop the add-on in TypeScript with Volto 19, Vitest and Storybook, in the repoplone 2 layout of the `plonegovbr/plone-vlibras` repository. @ericof [#7](https://github.com/plonegovbr/plone-vlibras/issues/7)
+
+
+### Documentation
+
+- Add a README to the package, with the install, configuration and upgrade steps for Volto. @ericof [#7](https://github.com/plonegovbr/plone-vlibras/issues/7)
+- Link the README to the upgrade guide, and write one sentence per line. @ericof 
+
 ## 0.4.1 (2024-04-08)
 
 ### Bugfix

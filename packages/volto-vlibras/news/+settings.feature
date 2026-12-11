@@ -1,1 +1,0 @@
-Configure the widget in `config.settings.vlibras`: the avatar, the position of the button, a self-hosted VLibras app, the avatar personalization of partner institutions, the CSS custom properties of the button, and the paths where the widget does not show. @ericof

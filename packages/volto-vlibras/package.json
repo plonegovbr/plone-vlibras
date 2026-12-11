@@ -1,6 +1,6 @@
 {
   "name": "@plonegovbr/volto-vlibras",
-  "version": "0.4.1",
+  "version": "1.0.0",
   "description": "The VLibras widget, which translates the content of a page into Brazilian Sign Language (Libras), for Plone sites with Volto.",
   "main": "src/index.ts",
   "license": "MIT",

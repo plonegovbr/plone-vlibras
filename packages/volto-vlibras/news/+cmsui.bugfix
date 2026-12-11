@@ -1,1 +1,0 @@
-Hide the VLibras button and window on the editing and administration screens. They used to stay visible, because the component hid only its own empty markup, not the elements the VLibras script adds to the page. The script now loads on the first page where the widget shows. @ericof

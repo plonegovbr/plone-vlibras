@@ -1,6 +1,6 @@
 {
   "name": "@plonegovbr/vlibras",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0",
   "description": "Settings and loader of the VLibras widget, shared by the Volto and Plone Aurora add-ons of plone-vlibras.",
   "license": "MIT",
   "type": "module",

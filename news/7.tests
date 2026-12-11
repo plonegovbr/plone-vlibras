@@ -1,1 +1,0 @@
-Replace the Cypress acceptance test with Playwright specs that run against the demo backend: the widget shows on pages with the settings of the site, hides on the edit form and on excluded paths, and loads once. The VLibras script is replaced by a stub in CI; one spec checks the real widget and runs only outside CI. @ericof

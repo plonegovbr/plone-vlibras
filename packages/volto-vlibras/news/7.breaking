@@ -1,1 +1,0 @@
-The add-on now shows the widget on every page by itself: remove the `appExtras` entry for `Libras` that the README of the 0.x releases asked you to add to your project. The `ciProfile` export is gone, and the component no longer renders the `vw` markup, which VLibras 7 ignores. @ericof

@@ -1,6 +1,6 @@
 {
   "name": "@plonegovbr/aurora-vlibras",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0",
   "description": "The VLibras widget, which translates the content of a page into Brazilian Sign Language (Libras), for Plone sites with Plone Aurora.",
   "license": "MIT",
   "type": "module",
