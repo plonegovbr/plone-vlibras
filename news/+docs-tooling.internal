@@ -1,0 +1,1 @@
+Rename the docs-live make target to docs-livehtml, and share the editor settings of the repository in `.vscode/`. @ericof

@@ -1,7 +1,8 @@
 *~
 .*project
 .settings/
-.vscode
+# The editor settings of the repository are shared.
+!.vscode
 node_modules
 .pytest_cache
 .ruff_cache

@@ -200,8 +200,8 @@ docs-install:  ## Install documentation dependencies
 docs-build:  ## Build documentation
 	$(MAKE) -C "./docs/" html
 
-.PHONY: docs-live
-docs-live:  ## Rebuild documentation on changes, with live-reload in the browser
+.PHONY: docs-livehtml
+docs-livehtml:  ## Rebuild documentation on changes, with live-reload in the browser
 	$(MAKE) -C "./docs/" livehtml
 
 .PHONY: docs-vale

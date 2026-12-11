@@ -87,6 +87,13 @@ The same commands work in `aurora`.
 The tests replace the VLibras script with a stub.
 One test, tagged `@external`, loads the real script, and runs only outside continuous integration.
 
+The documentation is written in [MyST](https://myst-parser.readthedocs.io/en/latest/), and structured following [Diátaxis](https://diataxis.fr/).
+Preview it while you edit.
+
+```shell
+make docs-livehtml
+```
+
 Build the documentation and check it.
 
 ```shell

@@ -72,7 +72,9 @@ config.settings.vlibras = {
 The [settings reference](https://plonegovbr.github.io/plone-vlibras/reference/settings.html) lists every setting, including a self-hosted VLibras app.
 If your site sends a Content Security Policy, allow `https://vlibras.gov.br` and `https://cdn.jsdelivr.net`.
 
-Upgrading from `@plonegovbr/volto-vlibras` 0.x? Remove the `appExtras` entry for `Libras` from your project: the add-on now adds it. See [the upgrade guide](https://plonegovbr.github.io/plone-vlibras/how-to-guides/upgrade-from-0x.html).
+To upgrade from `@plonegovbr/volto-vlibras` 0.x, remove the `appExtras` entry for `Libras` from your project.
+The add-on now adds it.
+The [upgrade guide](https://plonegovbr.github.io/plone-vlibras/how-to-guides/upgrade-from-0x.html) lists every step.
 
 ## Try it
 
@@ -103,14 +105,17 @@ To run everything in containers instead, use `make stack-start`, and visit http:
 | `packages/` | The three npm packages |
 | `docs/` | The documentation |
 
-Run `make help` for every command. The main ones:
+Run `make help` for every command.
+These are the main ones.
 
 ```shell
 make lint             # the linters of the backend and both apps
 make test             # the unit tests of the backend and both apps
 make storybook-start  # the Storybook of both add-ons
-make docs-live        # the documentation, rebuilt on changes
+make docs-livehtml    # the documentation, rebuilt on changes
 ```
+
+The repository shares its editor settings in `.vscode/`: the recommended extensions, and the linters and tests of each package.
 
 The [contributing guide](https://plonegovbr.github.io/plone-vlibras/contributing.html) covers the acceptance tests and the change log.
 

@@ -7,30 +7,43 @@ The add-on shows the widget on every public page, and hides it on the screens of
 
 ## Install
 
-Add the package to your Plone Aurora app, and register it as an add-on in `registry.config.ts`:
+Add the package to your project's add-on, from the folder of your Plone Aurora app:
 
 ```shell
-pnpm add @plonegovbr/aurora-vlibras
+pnpm --filter my-project add @plonegovbr/aurora-vlibras
 ```
+
+List it in the `addons` key of your add-on's `package.json`:
+
+```json
+{
+  "addons": ["@plonegovbr/aurora-vlibras"]
+}
+```
+
+Your project's add-on must be registered in the `registry.config.ts` of your app:
 
 ```ts
 import { addons } from '@plone/aurora/registry.config';
 
-addons.push('@plonegovbr/aurora-vlibras');
+addons.push('my-project');
 
 export { addons };
 ```
 
 ## Configure
 
-The settings are in `config.settings.vlibras`. Set them in an add-on of your project, registered after this one:
+The settings are in `config.settings.vlibras`.
+Set them in the configuration of your project's add-on:
 
 ```ts
 import type { ConfigType } from '@plone/registry';
+import type { VLibrasSettings } from '@plonegovbr/aurora-vlibras';
 
 export default function install(config: ConfigType) {
-  config.settings.vlibras = {
-    ...config.settings.vlibras,
+  const settings = config.settings as { vlibras?: VLibrasSettings };
+  settings.vlibras = {
+    ...settings.vlibras,
     avatar: 'hosana',
     position: 'L',
     excludedPaths: ['/search'],
