@@ -23,7 +23,8 @@ List it in the `addons` key of your add-on's `package.json`:
 
 ## Configure
 
-The settings are in `config.settings.vlibras`. Set them in your project's add-on:
+The settings are in `config.settings.vlibras`.
+Set them in the configuration of your project's add-on:
 
 ```ts
 import type { ConfigType } from '@plone/registry';
@@ -43,7 +44,9 @@ Every setting is documented at https://plonegovbr.github.io/plone-vlibras/.
 
 ## Upgrade from 0.x
 
-The add-on now adds the widget to `config.settings.appExtras` itself. Remove the `appExtras` entry for `Libras` that your project added for 0.x. See https://plonegovbr.github.io/plone-vlibras/how-to-guides/upgrade-from-0x.html.
+The add-on now adds the widget to `config.settings.appExtras` itself.
+Remove the `appExtras` entry for `Libras` that your project added for 0.x.
+The [upgrade guide](https://plonegovbr.github.io/plone-vlibras/how-to-guides/upgrade-from-0x.html) lists every step.
 
 ## License
 

@@ -5,9 +5,11 @@ The settings and the loader of the [VLibras](https://www.gov.br/governodigital/p
 - [`@plonegovbr/volto-vlibras`](https://www.npmjs.com/package/@plonegovbr/volto-vlibras), for sites with Volto.
 - [`@plonegovbr/aurora-vlibras`](https://www.npmjs.com/package/@plonegovbr/aurora-vlibras), for sites with Plone Aurora.
 
-Install one of those add-ons, not this package: they depend on it.
+Both add-ons depend on this package.
+Install one of them instead.
 
-This package has no dependencies and no React code. It exports:
+This package has no dependencies and no React code.
+Its main exports are these:
 
 - `resolveSettings(settings)`: the settings of a site, with the defaults filled in.
 - `loadVLibras(settings)`: adds the VLibras script to the page, once, and creates the widget with the settings.
@@ -15,7 +17,7 @@ This package has no dependencies and no React code. It exports:
 - `isExcludedPath(pathname, patterns)`: whether the widget must not show on a path.
 - `cssVariables(buttonStyle)` and `applyButtonStyle(buttonStyle)`: the CSS custom properties of the VLibras button.
 
-The settings are documented at https://plonegovbr.github.io/plone-vlibras/.
+The [reference](https://plonegovbr.github.io/plone-vlibras/reference/vlibras.html) lists every export, and the [settings reference](https://plonegovbr.github.io/plone-vlibras/reference/settings.html) every setting.
 
 ## License
 

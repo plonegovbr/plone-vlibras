@@ -76,7 +76,7 @@ These are the main ones.
 | `make test` | Run the unit tests of the backend and both apps |
 | `make storybook-start` | Start the Storybook of both add-ons on port 6106 |
 | `make storybook-build` | Build the Storybook of both add-ons in `.storybook-build` |
-| `make docs-live` | Build this documentation and reload it on changes |
+| `make docs-livehtml` | Build this documentation and reload it on changes |
 | `make stack-start` | Start the backend and both apps in containers |
 
 The acceptance tests of each app run against the acceptance server of the backend.

@@ -26,7 +26,8 @@ You need the following tools on a computer with Linux or macOS.
 -   [Make](https://www.gnu.org/software/make/)
 -   [jq](https://jqlang.org/)
 
-Enable Corepack once, so each app gets the pnpm version it asks for.
+Enable Corepack once.
+Each app then gets the pnpm version it asks for.
 
 ```shell
 corepack enable

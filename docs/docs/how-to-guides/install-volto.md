@@ -11,6 +11,8 @@ myst:
 
 This guide shows you how to add the VLibras widget to a Plone site with Volto.
 The add-on is developed and tested with Volto 19.
+A site runs either Volto or Plone Aurora.
+If your site runs Plone Aurora, follow {doc}`install-aurora` instead.
 
 (install-volto-dependency-label)=
 
