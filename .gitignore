@@ -1,12 +1,13 @@
+*~
 .*project
 .settings/
 .vscode
-*~
-acceptance/cypress/videos/
-acceptance/node_modules
-.storybook-build
-build
-core
 node_modules
-results
-yarn.lock
+.pytest_cache
+.ruff_cache
+*.mo
+# The Python virtual environment of the demo backend
+/.venv/
+
+# The composed Storybook of make storybook-build
+/.storybook-build

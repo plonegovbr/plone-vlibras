@@ -1,0 +1,73 @@
+spec_version = "2"
+
+[repository]
+name = "plone-vlibras"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+version_format = "semver"
+container_images_prefix = "ghcr.io/plonegovbr/plone-vlibras"
+compose = ["docker-compose.yml"]
+
+[repository.towncrier]
+section = "Project"
+settings = "towncrier.toml"
+
+# The demo project that serves the sites of the frontends. This repository
+# publishes no Python package.
+[[component]]
+name = "backend"
+type = "python-plone"
+path = "backend"
+
+[[component]]
+name = "volto"
+type = "node-volto"
+path = "volto"
+changelog_package = "@plonegovbr/volto-vlibras"
+
+[[component]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+changelog_package = "@plonegovbr/aurora-vlibras"
+
+[[package]]
+type = "node-volto"
+name = "@plonegovbr/volto-vlibras"
+path = "packages/volto-vlibras"
+code_path = "src"
+changelog = "packages/volto-vlibras/CHANGELOG.md"
+towncrier.settings = "packages/volto-vlibras/towncrier.toml"
+components = ["volto"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@plonegovbr/aurora-vlibras"
+path = "packages/aurora-vlibras"
+code_path = "."
+changelog = "packages/aurora-vlibras/CHANGELOG.md"
+towncrier.settings = "packages/aurora-vlibras/towncrier.toml"
+components = ["aurora"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+# Keep this package after the add-ons: repoplone makes the first package of
+# each family its primary package.
+[[package]]
+type = "node"
+name = "@plonegovbr/vlibras"
+path = "packages/vlibras"
+code_path = "src"
+changelog = "packages/vlibras/CHANGELOG.md"
+towncrier.settings = "packages/vlibras/towncrier.toml"
+components = ["volto", "aurora"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"

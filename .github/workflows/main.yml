@@ -1,0 +1,162 @@
+name: CI
+
+on:
+  push:
+
+  workflow_dispatch:
+
+jobs:
+  config:
+    uses: ./.github/workflows/config.yml
+
+  backend:
+    uses: ./.github/workflows/backend.yml
+    needs:
+        - config
+    with:
+        base-tag: ${{ needs.config.outputs.base-tag }}
+        image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
+        image-name-suffix: backend
+        python-version: ${{ needs.config.outputs.python-version }}
+        plone-version: ${{ needs.config.outputs.plone-version }}
+    if: ${{ needs.config.outputs.backend == 'true' }}
+    permissions:
+      contents: read
+      packages: write
+  docs:
+    uses: ./.github/workflows/docs.yml
+    needs:
+        - config
+    with:
+      python-version: ${{ needs.config.outputs.python-version }}
+    if: ${{ needs.config.outputs.docs == 'true' }}
+
+  volto:
+    uses: ./.github/workflows/frontend.yml
+    needs:
+        - config
+    with:
+        name: Volto
+        base-tag: ${{ needs.config.outputs.base-tag }}
+        image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
+        image-name-suffix: volto
+        node-version: ${{ needs.config.outputs.node-version }}
+        build-args: |
+          VOLTO_VERSION=${{ needs.config.outputs.volto-version }}
+        working-directory: volto
+    if: ${{ needs.config.outputs.volto == 'true' }}
+    permissions:
+      contents: read
+      packages: write
+
+  aurora:
+    uses: ./.github/workflows/frontend.yml
+    needs:
+        - config
+    with:
+        name: Aurora
+        base-tag: ${{ needs.config.outputs.base-tag }}
+        image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
+        image-name-suffix: aurora
+        node-version: ${{ needs.config.outputs.node-version }}
+        build-args: |
+          AURORA_VERSION=${{ needs.config.outputs.aurora-version }}
+        working-directory: aurora
+    if: ${{ needs.config.outputs.aurora == 'true' }}
+    permissions:
+      contents: read
+      packages: write
+
+  # The acceptance tests of each app run against the demo backend, so a
+  # change to either side runs them.
+  acceptance-volto:
+    name: "Acceptance: Volto"
+    uses: ./.github/workflows/acceptance.yml
+    needs:
+      - config
+    with:
+      name: Volto
+      working-directory: volto
+      frontend-url: http://localhost:3000/login
+      node-version: ${{ needs.config.outputs.node-version }}
+      python-version: ${{ needs.config.outputs.python-version }}
+    if: ${{ needs.config.outputs.backend == 'true' || needs.config.outputs.volto == 'true' }}
+
+  acceptance-aurora:
+    name: "Acceptance: Aurora"
+    uses: ./.github/workflows/acceptance.yml
+    needs:
+      - config
+    with:
+      name: Aurora
+      working-directory: aurora
+      frontend-url: http://localhost:3100/
+      node-version: ${{ needs.config.outputs.node-version }}
+      python-version: ${{ needs.config.outputs.python-version }}
+    if: ${{ needs.config.outputs.backend == 'true' || needs.config.outputs.aurora == 'true' }}
+
+  # Builds and tests the stories of both apps whenever either changes, and
+  # uploads them for the published site from main.
+  storybook:
+    name: "Storybook"
+    uses: ./.github/workflows/storybook.yml
+    needs:
+      - config
+    if: ${{ needs.config.outputs.volto == 'true' || needs.config.outputs.aurora == 'true' || needs.config.outputs.deploy-docs == 'true' }}
+    with:
+      node-version: ${{ needs.config.outputs.node-version }}
+      artifacts-store: ${{ github.ref == 'refs/heads/main' }}
+
+  deploy-docs:
+    name: "Deploy documentation and Storybook"
+    uses: ./.github/workflows/docs-publish.yml
+    needs:
+      - config
+      - volto
+      - aurora
+      - docs
+      - storybook
+    if: ${{ needs.config.outputs.deploy-docs == 'true' && always() && github.ref == 'refs/heads/main' && !contains(needs.*.result, 'failure') }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    with:
+      # A skipped job reports no outputs, so fall back to the name the builder
+      # would have computed. Both halves are rebuilt together, so an artifact
+      # from this same ref is the current one either way.
+      artifacts-docs-name: ${{ needs.docs.outputs.artifacts-name || format('docs-artifacts-{0}', github.ref_name) }}
+      artifacts-storybook-name: ${{ needs.storybook.outputs.artifacts-name || format('storybook-artifacts-{0}', github.ref_name) }}
+
+  report:
+    name: "Final report"
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    needs:
+      - config
+      - backend
+      - volto
+      - aurora
+      - acceptance-volto
+      - acceptance-aurora
+      - docs
+      - storybook
+      - deploy-docs
+    steps:
+      - name: Write report
+        run: |
+          echo '# Workflow Report' >> $GITHUB_STEP_SUMMARY
+          echo '| Job ID | Conclusion |' >> $GITHUB_STEP_SUMMARY
+          echo '| --- | --- |' >> $GITHUB_STEP_SUMMARY
+          echo '| config | ${{ needs.config.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| backend | ${{ needs.backend.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| volto | ${{ needs.volto.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| aurora | ${{ needs.aurora.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| acceptance-volto | ${{ needs.acceptance-volto.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| acceptance-aurora | ${{ needs.acceptance-aurora.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| docs | ${{ needs.docs.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| storybook | ${{ needs.storybook.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| deploy-docs | ${{ needs.deploy-docs.result }} |' >> $GITHUB_STEP_SUMMARY

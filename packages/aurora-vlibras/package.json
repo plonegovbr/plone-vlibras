@@ -1,0 +1,67 @@
+{
+  "name": "@plonegovbr/aurora-vlibras",
+  "version": "1.0.0-alpha.0",
+  "description": "The VLibras widget, which translates the content of a page into Brazilian Sign Language (Libras), for Plone sites with Plone Aurora.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.ts",
+  "keywords": [
+    "plone",
+    "aurora",
+    "aurora-addon",
+    "react",
+    "vlibras",
+    "libras",
+    "accessibility"
+  ],
+  "author": "PloneGov-BR",
+  "homepage": "https://github.com/plonegovbr/plone-vlibras#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plonegovbr/plone-vlibras.git",
+    "directory": "packages/aurora-vlibras"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.ts",
+    "types.ts",
+    "components",
+    "config",
+    "!**/*.test.ts",
+    "!**/*.test.tsx",
+    "!**/*.stories.tsx",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "vitest",
+    "check:ts": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@plonegovbr/vlibras": "workspace:*"
+  },
+  "peerDependencies": {
+    "@plone/aurora": ">=1.0.0-alpha.37",
+    "@plone/registry": ">=4.0.0-alpha.8",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@plone/aurora": "catalog:",
+    "@plone/registry": "catalog:",
+    "@plone/types": "catalog:",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^26",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "jsdom": "^28.1.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "^5.9.2",
+    "vite": "^8.0.8",
+    "vitest": "^4.1.0"
+  }
+}

@@ -1,0 +1,1 @@
+Add `@plonegovbr/aurora-vlibras`: the VLibras widget for Plone Aurora, in the `postFooter` slot of the public pages, configured in `config.settings.vlibras` and hidden in the CMS UI and on excluded paths. @ericof

@@ -1,0 +1,80 @@
+{
+  "@id": "/Plone",
+  "@type": "Plone Site",
+  "UID": "plone_site_root",
+  "allow_discussion": null,
+  "blocks": {
+    "a0a1c2d3-0000-4000-8000-000000000001": {
+      "@type": "title"
+    },
+    "a0a1c2d3-0000-4000-8000-000000000002": {
+      "@type": "slate",
+      "plaintext": "Demonstra\u00e7\u00e3o de @plonegovbr/volto-vlibras: o widget do VLibras em um site Plone.",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "Demonstra\u00e7\u00e3o de @plonegovbr/volto-vlibras: o widget do VLibras em um site Plone."
+            }
+          ],
+          "type": "h3"
+        }
+      ]
+    },
+    "a0a1c2d3-0000-4000-8000-000000000003": {
+      "@type": "teaser",
+      "description": "Como o widget do VLibras funciona neste site.",
+      "href": [
+        {
+          "@id": "resolveuid/6f1c0a3b9d2e4c7f8a5b1e0d2c3f4a5b",
+          "@type": "Document",
+          "Description": "Como o widget do VLibras funciona neste site.",
+          "Title": "Sobre o VLibras",
+          "hasPreviewImage": null,
+          "head_title": null,
+          "image_field": "",
+          "title": "Sobre o VLibras"
+        }
+      ],
+      "overwrite": false,
+      "styles": {
+        "align": "center"
+      },
+      "title": "Sobre o VLibras"
+    }
+  },
+  "blocks_layout": {
+    "items": [
+      "a0a1c2d3-0000-4000-8000-000000000001",
+      "a0a1c2d3-0000-4000-8000-000000000002",
+      "a0a1c2d3-0000-4000-8000-000000000003"
+    ]
+  },
+  "contributors": [],
+  "creators": [
+    "admin"
+  ],
+  "description": "",
+  "effective": null,
+  "exclude_from_nav": false,
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "Plone",
+  "is_folderish": true,
+  "items_total": 1,
+  "language": "##DEFAULT##",
+  "lock": {
+    "locked": false,
+    "stealable": true
+  },
+  "review_state": null,
+  "rights": "",
+  "subjects": [],
+  "table_of_contents": null,
+  "title": "VLibras para Plone",
+  "type_title": "Plone Site",
+  "workflow_history": {},
+  "working_copy": null,
+  "working_copy_of": null
+}

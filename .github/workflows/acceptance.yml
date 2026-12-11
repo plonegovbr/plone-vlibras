@@ -1,106 +1,110 @@
-name: Acceptance tests
-on:
-  push:
-    paths:
-      - "*.js"
-      - "*.json"
-      - "*.yaml"
-      - "cypress/**"
-      - "packages/**"
+name: Acceptance Workflow
 
-env:
-  NODE_VERSION: 20.x
-  CYPRESS_RETRIES: 2
+# The Playwright acceptance tests of one frontend app, against the acceptance
+# server of the demo backend. Each app's Makefile starts the backend with the
+# profile of its site, and its production build on its own port.
+
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: "Name of the frontend, for the job titles and the report"
+        required: true
+        type: string
+      working-directory:
+        description: "Folder of the frontend app: volto or aurora"
+        required: true
+        type: string
+      frontend-url:
+        description: "A page of the running frontend, to wait for"
+        required: true
+        type: string
+      node-version:
+        required: true
+        type: string
+      python-version:
+        required: true
+        type: string
 
 jobs:
-
   acceptance:
+    name: "${{ inputs.name }}: Acceptance tests"
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Use Node.js
-        uses: actions/setup-node@v4
+      - name: Checkout codebase
+        uses: actions/checkout@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          persist-credentials: false
 
-      - uses: pnpm/action-setup@v3
-        name: Install pnpm
+      - name: Install the latest version of uv
+        uses: astral-sh/setup-uv@v10.3.3
         with:
-          version: 8
-          # We don't want to install until later,
-          # when the cache and Cypress are in place
-          run_install: false
+          python-version: ${{ inputs.python-version }}
+          enable-cache: true
+
+      - name: Install the backend
+        working-directory: ./backend
+        run: make install
+
+      - name: Use Node.js ${{ inputs.node-version }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      # Each app has its own pnpm version, in its package.json.
+      - name: Enable corepack
+        run: |
+          npm i -g corepack@latest
+          corepack enable
 
       - name: Get pnpm store directory
         shell: bash
         run: |
-          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+          echo "STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Setup pnpm cache
         with:
           path: ${{ env.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          key: ${{ runner.os }}-${{ inputs.working-directory }}-pnpm-store-${{ hashFiles(format('{0}/pnpm-lock.yaml', inputs.working-directory)) }}
           restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+            ${{ runner.os }}-${{ inputs.working-directory }}-pnpm-store-
 
-      - name: Cache Cypress Binary
-        id: cache-cypress-binary
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/Cypress
-          key: binary-${{ env.NODE_VERSION }}-${{ hashFiles('pnpm-lock.yaml') }}
-
-      - name: Install dependencies
+      - name: Install the frontend
         run: make install
 
-      - name: Install Cypress if not in cache
-        if: steps.cache-cypress-binary.outputs.cache-hit != 'true'
-        working-directory: core/packages/volto
-        run: make cypress-install
+      - name: Install Playwright browsers
+        run: make install-acceptance
 
-      - uses: JarvusInnovations/background-action@v1
+      # The backend runs the demo project's acceptance layer for the site of
+      # this app.
+      - uses: JarvusInnovations/background-action@v2
         name: Start Servers
         with:
+          working-directory: ${{ inputs.working-directory }}
           run: |
-            make start-test-acceptance-server-ci &
-            make start-test-acceptance-frontend &
-          # your step-level and job-level environment variables are available to your commands as-is
-          # npm install will count towards the wait-for timeout
-          # whenever possible, move unrelated scripts to a different step
-          # to background multiple processes: add & to the end of the command
-
+            make ci-acceptance-backend-start &
+            make acceptance-frontend-prod-start &
           wait-on: |
-            http-get://localhost:55001/plone
-            http://localhost:3000
-          # IMPORTANT: to use environment variables in wait-on, you must use this form: ${{ env.VAR }}
-          # See wait-on section below for all resource types and prefixes
-
-          tail: true # true = stderr,stdout
-          # This will allow you to monitor the progress live
-
+            http-get://localhost:55001/plone/++api++/@site
+            ${{ inputs.frontend-url }}
+          tail: true
           log-output-resume: stderr
-          # Eliminates previosuly output stderr log entries from post-run output
-
           wait-for: 10m
-
-          log-output: stderr,stdout # same as true
-
+          log-output: stderr,stdout
           log-output-if: failure
 
-      - run: make test-acceptance-headless
+      - name: Run acceptance tests
+        run: make ci-acceptance-test
 
-      # Upload Cypress screenshots
-      - uses: actions/upload-artifact@v4
-        if: failure()
+      - name: Upload Playwright report and traces
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
         with:
-          name: cypress-screenshots-acceptance
-          path: acceptance/cypress/screenshots
-
-      # Upload Cypress videos
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: cypress-videos-acceptance
-          path: acceptance/cypress/videos
+          name: playwright-acceptance-report-${{ inputs.working-directory }}
+          path: |
+            ${{ inputs.working-directory }}/playwright-report
+            ${{ inputs.working-directory }}/acceptance/results

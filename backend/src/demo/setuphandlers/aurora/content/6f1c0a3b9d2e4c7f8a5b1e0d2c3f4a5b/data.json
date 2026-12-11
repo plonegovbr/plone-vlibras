@@ -1,0 +1,87 @@
+{
+  "@id": "/sobre-o-vlibras",
+  "@type": "Document",
+  "UID": "6f1c0a3b9d2e4c7f8a5b1e0d2c3f4a5b",
+  "allow_discussion": null,
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Sobre o VLibras"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "O VLibras \u00e9 uma su\u00edte de ferramentas gratuitas e de c\u00f3digo aberto que traduz conte\u00fados digitais em portugu\u00eas para a L\u00edngua Brasileira de Sinais (Libras)."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "Este site usa o widget do VLibras. Clique no bot\u00e3o de acessibilidade, na lateral da tela, e escolha um avatar: ele traduz para Libras o texto que voc\u00ea selecionar nesta p\u00e1gina."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "O widget aparece nas p\u00e1ginas de conte\u00fado e fica oculto nas telas de edi\u00e7\u00e3o e de administra\u00e7\u00e3o do site."
+            }
+          ],
+          "type": "p"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "created": "2026-12-10T12:00:00+00:00",
+  "description": "Como o widget do VLibras funciona neste site.",
+  "exclude_from_nav": false,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "sobre-o-vlibras",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "document_view",
+  "lock": {},
+  "modified": "2026-12-10T12:00:00+00:00",
+  "review_state": "published",
+  "title": "Sobre o VLibras",
+  "type_title": "Page",
+  "version": "current",
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2026-12-10T12:00:00+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2026-12-10T12:00:00+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

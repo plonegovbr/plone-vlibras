@@ -1,0 +1,23 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The demo project of the Volto app: the configuration of the Plone site volto, and the add-ons it installs.",
+  "license": "MIT",
+  "main": "src/index.ts",
+  "addons": [
+    "@plonegovbr/volto-vlibras"
+  ],
+  "scripts": {
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@plonegovbr/volto-vlibras": "workspace:*"
+  },
+  "devDependencies": {
+    "@plone/registry": "workspace:*",
+    "@plone/types": "workspace:*",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.2"
+  }
+}
