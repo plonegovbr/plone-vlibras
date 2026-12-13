@@ -7,6 +7,9 @@ version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/plonegovbr/plone-vlibras"
 compose = ["docker-compose.yml"]
+description = "VLibras for Plone adds the VLibras widget, which translates pages into Brazilian Sign Language, to Plone sites with Volto or Plone Aurora."
+documentation_url = "https://plonegovbr.github.io/plone-vlibras/"
+keywords = ["plone", "volto", "aurora", "aurora-addon", "libras", "vlibras", "accessibility"]
 
 [repository.towncrier]
 section = "Project"
@@ -14,18 +17,18 @@ settings = "towncrier.toml"
 
 # The demo project that serves the sites of the frontends. This repository
 # publishes no Python package.
-[[component]]
+[[app]]
 name = "backend"
 type = "python-plone"
 path = "backend"
 
-[[component]]
+[[app]]
 name = "volto"
 type = "node-volto"
 path = "volto"
 changelog_package = "@plonegovbr/volto-vlibras"
 
-[[component]]
+[[app]]
 name = "aurora"
 type = "node-aurora"
 path = "aurora"
@@ -35,10 +38,11 @@ changelog_package = "@plonegovbr/aurora-vlibras"
 type = "node-volto"
 name = "@plonegovbr/volto-vlibras"
 path = "packages/volto-vlibras"
+documentation_url = "https://plonegovbr.github.io/plone-vlibras/"
 code_path = "src"
 changelog = "packages/volto-vlibras/CHANGELOG.md"
 towncrier.settings = "packages/volto-vlibras/towncrier.toml"
-components = ["volto"]
+apps = ["volto"]
 
 [package.publishing]
 # Use trusted publishing for this package
@@ -48,10 +52,11 @@ mode = "trusted"
 type = "node-aurora"
 name = "@plonegovbr/aurora-vlibras"
 path = "packages/aurora-vlibras"
+documentation_url = "https://plonegovbr.github.io/plone-vlibras/"
 code_path = "."
 changelog = "packages/aurora-vlibras/CHANGELOG.md"
 towncrier.settings = "packages/aurora-vlibras/towncrier.toml"
-components = ["aurora"]
+apps = ["aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package
@@ -63,10 +68,11 @@ mode = "trusted"
 type = "node"
 name = "@plonegovbr/vlibras"
 path = "packages/vlibras"
+documentation_url = "https://plonegovbr.github.io/plone-vlibras/"
 code_path = "src"
 changelog = "packages/vlibras/CHANGELOG.md"
 towncrier.settings = "packages/vlibras/towncrier.toml"
-components = ["volto", "aurora"]
+apps = ["volto", "aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package
