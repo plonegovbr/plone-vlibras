@@ -65,7 +65,7 @@ jobs:
       - name: Read the packages from repository.toml
         id: packages
         run: |
-          repoplone() { uvx repoplone@2.0.0a3 "$@"; }
+          repoplone() { uvx repoplone@2.0.0a4 "$@"; }
           PACKAGES=$(repoplone packages --publishing trusted --json)
           NODE=$(repoplone packages --publishing trusted --family node --json)
           # Orders the Node packages so each comes after the packages of this

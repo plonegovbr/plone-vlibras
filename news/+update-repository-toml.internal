@@ -1,0 +1,1 @@
+Update `repository.toml` to the repoplone 2.0.0a4 format: `[[component]]` becomes `[[app]]`, the listing metadata of the repository and its packages is set, and the release workflow pins repoplone 2.0.0a4. @ericof
