@@ -124,8 +124,10 @@ The root and `@plonegovbr/aurora-vlibras` also accept `tests`.
 The maintainers release all three packages together with `repoplone`, from `main`.
 `repoplone release` bumps the versions, builds the change logs, tags the release, and creates it on GitHub.
 
-The `Release` workflow, `.github/workflows/release.yml`, then publishes the packages to npm with trusted publishing.
+The `Release` workflow, `.github/workflows/release.yml`, builds all the packages first, then publishes them to npm with trusted publishing.
 It publishes `@plonegovbr/vlibras` first, then the two add-ons that depend on it.
+A maintainer approves the release once, in the `release` environment, after all the packages are built.
+That one approval covers every package.
 A pre-release, such as `1.0.0-alpha.1`, goes to the npm dist-tag named after it, such as `alpha`.
 
 To publish a release again after a failure, run the `Release` workflow by hand with the tag of the release.
