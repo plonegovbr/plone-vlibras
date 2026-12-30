@@ -26,13 +26,11 @@ path = "backend"
 name = "volto"
 type = "node-volto"
 path = "volto"
-changelog_package = "@plonegovbr/volto-vlibras"
 
 [[app]]
 name = "aurora"
 type = "node-aurora"
 path = "aurora"
-changelog_package = "@plonegovbr/aurora-vlibras"
 
 [[package]]
 type = "node-volto"
