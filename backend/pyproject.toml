@@ -45,8 +45,7 @@ test = [
 # The documentation in docs/ builds from the repository virtual environment:
 # `make install` installs this extra with the test one (see mx.ini).
 docs = [
-    "linkify-it-py",
-    "myst-parser",
+    "myst-parser[linkify]",
     "plone-sphinx-theme>=1.4.1",
     "sphinx-autobuild",
     "sphinx-copybutton",
